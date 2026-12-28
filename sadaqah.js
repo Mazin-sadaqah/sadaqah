@@ -461,8 +461,6 @@ $("juzTab").addEventListener("click", () => {
   loadSelectedReader();
 });
 
-
-
 // تحديث أزرار التنقل
 
 function updateReaderNavigation() {
