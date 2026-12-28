@@ -1,0 +1,170 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17382f">
+  <meta name="description" content="قرآن يُتلى ودعاء يُرجى — صدقة جارية عن مازن بن نايف.">
+  <title>وِرْدُ القُرآن | صدقة جارية عن مازن بن نايف</title>
+  <link rel="stylesheet" href="sadaqah.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="وِرد القرآن">
+      <span class="brand-mark" aria-hidden="true">۞</span>
+      <span>وِرْدُ القُرآن</span>
+    </a>
+
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="#home">الرئيسية</a>
+      <a href="#listen">القرآن الكريم</a>
+      <a href="#dua">دعاء لمازن</a>
+      <a href="#khatma">ختمات القرآن</a>
+      <a href="#browse">تصفح المصحف</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-photo" role="img" aria-label="مصحف في مكان هادئ"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">عملٌ يُرجى أجره من الله</p>
+        <h1>صَدَقَةٌ جَارِيَةٌ</h1>
+        <p class="dedication">عن مازن بن نايف</p>
+        <div class="fine-rule"><span></span></div>
+        <p class="hero-prayer">
+          اللَّهُمَّ اجْعَلِ الْقُرْآنَ نُورًا لَهُ، وَأَنْزِلْ عَلَيْهِ مِنْ رَحْمَتِكَ وَفَضْلِكَ.
+        </p>
+        <a class="text-link" href="#listen">الانتقال إلى تلاوة القرآن <span aria-hidden="true">←</span></a>
+      </div>
+    </section>
+
+    <section class="content-wrap listening-section" id="listen">
+      <div class="section-heading">
+        <span class="section-kicker">تلاوة القرآن الكريم</span>
+        <h2>استمع وتدبّر</h2>
+        <p>اختر القارئ والسورة، واستمع إلى التلاوة آيةً بعد آية.</p>
+      </div>
+
+      <div class="player-card">
+        <div class="player-info">
+          <span class="live-dot"></span>
+          <div>
+            <strong id="nowPlayingTitle">القرآن الكريم</strong>
+            <small id="playerStatus" aria-live="polite">اختر سورة ثم اضغط تشغيل</small>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <label class="reciter-label" for="reciterSelect">القارئ</label>
+          <select id="reciterSelect">
+            <option value="">جارٍ تحميل القراء...</option>
+          </select>
+
+          <button class="play-button" id="playButton" type="button"
+            aria-label="تشغيل التلاوة">▶</button>
+          <button class="player-skip" id="previousAyah" type="button" aria-label="الآية السابقة">⏮</button>
+          <button class="player-skip" id="nextAyah" type="button" aria-label="الآية التالية">⏭</button>
+        </div>
+
+        <audio id="quranAudio" preload="none"></audio>
+        <div class="audio-progress">
+          <span id="audioProgressText">لم يبدأ التشغيل</span>
+        </div>
+      </div>
+      <p class="implementation-note" id="audioNote">
+        يحتاج التشغيل إلى اتصال بالإنترنت. يبدأ الصوت بعد ضغطك على زر التشغيل.
+      </p>
+    </section>
+
+    <section class="content-wrap feature-grid">
+      <article class="feature-card dua-card" id="dua">
+        <div class="card-icon" aria-hidden="true">﴿ ﴾</div>
+        <span class="section-kicker">دعاء اليوم</span>
+        <h2>دعاء لمازن</h2>
+        <p class="dua-text" id="dailyDua">
+          اللَّهُمَّ ارْحَمْ مَازِنَ بْنَ نَايِفٍ، وَاغْفِرْ لَهُ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.
+        </p>
+        <span class="card-footnote">نسأل الله له الرحمة والمغفرة</span>
+      </article>
+
+      <article class="feature-card khatma-card" id="khatma">
+        <div class="card-icon" aria-hidden="true">۞</div>
+        <span class="section-kicker">مشاركة في الخير</span>
+        <h2>عداد ختمات القرآن</h2>
+        <p class="khatma-description">سجّل ختمة أتممتها بنية الدعاء والرجاء من الله.</p>
+        <div class="counter-row">
+          <strong id="khatmaCount" aria-live="polite">٠</strong>
+          <span>ختمة مسجّلة على هذا الجهاز</span>
+        </div>
+        <button class="outline-button" id="addKhatma" type="button">تسجيل ختمة مكتملة</button>
+        <button class="quiet-button" id="resetKhatma" type="button">إعادة ضبط العداد</button>
+      </article>
+    </section>
+
+    <section class="content-wrap browse-section" id="browse">
+      <div class="section-heading">
+        <span class="section-kicker">بين يديك كتاب الله</span>
+        <h2>تصفّح القرآن الكريم</h2>
+        <p>اختر سورة أو جزءًا لعرض الآيات بالرسم العثماني.</p>
+      </div>
+
+      <div class="reader-tabs" role="group" aria-label="طريقة تصفح المصحف">
+        <button class="reader-tab active" id="surahTab" type="button">السور</button>
+        <button class="reader-tab" id="juzTab" type="button">الأجزاء</button>
+      </div>
+
+      <div class="reader-tools">
+        <label for="surahSelect" id="readerSelectLabel">اختر السورة</label>
+        <select id="surahSelect">
+          <option value="">جارٍ تحميل فهرس السور...</option>
+        </select>
+
+        <label for="juzSelect" id="juzSelectLabel" hidden>اختر الجزء</label>
+        <select id="juzSelect" hidden>
+          <option value="">اختر الجزء</option>
+        </select>
+
+        <button class="outline-button" id="loadReader" type="button">عرض</button>
+      </div>
+
+      <div class="reader-heading">
+        <h3 id="readerTitle">المصحف الشريف</h3>
+        <p id="readerSubtitle">سيظهر النص هنا بعد اختيار السورة أو الجزء.</p>
+      </div>
+
+      <div class="reader-navigation">
+        <button class="quiet-button" id="readerPrevious" type="button" disabled>السابق</button>
+        <span id="readerPosition">—</span>
+        <button class="quiet-button" id="readerNext" type="button" disabled>التالي</button>
+      </div>
+
+      <div class="quran-text" id="quranText" aria-live="polite">
+        <p class="reader-placeholder">جارٍ تجهيز قارئ المصحف...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-prayer">
+        اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَاجْعَلْ مَا قُرِئَ مِنْ كِتَابِكَ فِي مَوَازِينِ الْحَسَنَاتِ.
+      </p>
+      <div class="footer-share">
+        <span>ساهم في نشر الخير</span>
+        <button class="share-button" id="shareButton" type="button">إهداء الموقع ومشاركة رابطه</button>
+      </div>
+      <small>نسأل الله القبول والنفع</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="sadaqah.js"></script>
+</body>
+</html>
