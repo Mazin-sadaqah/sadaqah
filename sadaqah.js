@@ -31,7 +31,7 @@ const desiredReciters = [
     "muhammad siddiq al-minshawi",
     "al-minshawi"
   ]
-},,
+},
   {
     id: "ar.alafasy",
     name: "مشاري العفاسي",
