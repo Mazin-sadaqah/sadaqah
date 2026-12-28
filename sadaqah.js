@@ -3,9 +3,14 @@ const $ = (id) => document.getElementById(id);
 
 const API = "https://api.alquran.cloud/v1";
 
+const duas = [
+  "اللَّهُمَّ ارْحَمْ مَازِنَ بْنَ نَايِفٍ، وَاغْفِرْ لَهُ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.",
+  "اللَّهُمَّ آنِسْ وَحْشَتَهُ، وَنَوِّرْ قَبْرَهُ، وَاجْمَعْهُ بِمَنْ يُحِبُّ فِي جَنَّاتِ النَّعِيمِ.",
+  "اللَّهُمَّ أَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ.",
+  "اللَّهُمَّ اجْعَلْ مَا قُرِئَ مِنْ كِتَابِكَ نُورًا وَرَحْمَةً لَهُ، وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ."
+];
 
-
-// القراء المطلوب عرضهم، وسيتم التأكد من توفرهم من المصدر
+// القراء المطلوب عرضهم
 const desiredReciters = [
   {
     id: "ar.sudais",
@@ -18,16 +23,16 @@ const desiredReciters = [
     aliases: ["maher al-muaiqly", "maher muaiqly"]
   },
   {
-  id: "ar.yasseraldossari",
-  name: "ياسر الدوسري",
-  aliases: [
-    "yasser al-dosari",
-    "yasser aldossari",
-    "yasser al-dossari",
-    "yasser al-dossary",
-    "yasser aldosari"
-  ]
-},
+    id: "ar.yasseraldossari",
+    name: "ياسر الدوسري",
+    aliases: [
+      "yasser al-dosari",
+      "yasser aldossari",
+      "yasser al-dossari",
+      "yasser al-dossary",
+      "yasser aldosari"
+    ]
+  },
   {
     id: "ar.alafasy",
     name: "مشاري العفاسي",
@@ -95,17 +100,6 @@ async function fetchJson(url) {
 }
 
 // دعاء اليوم
-const duas = [
-  "اللَّهُمَّ اغْفِرْ لِمَازِنَ بْنِ نَايِفٍ، وَارْحَمْهُ، وَعَافِهِ، وَاعْفُ عَنْهُ.",
-  "اللَّهُمَّ اجْعَلْ قَبْرَ مَازِنَ بْنِ نَايِفٍ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.",
-  "اللَّهُمَّ آنِسْ وَحْشَةَ مَازِنٍ، وَنَوِّرْ قَبْرَهُ، وَوَسِّعْ مُدْخَلَهُ.",
-  "اللَّهُمَّ أَسْكِنْ مَازِنَ بْنَ نَايِفٍ فَسِيحَ جَنَّاتِكَ، وَاجْمَعْهُ بِالصَّالِحِينَ.",
-  "اللَّهُمَّ اجْعَلْ مَا أَصَابَ مَازِنًا تَكْفِيرًا لِسَيِّئَاتِهِ، وَرِفْعَةً لِدَرَجَاتِهِ.",
-  "اللَّهُمَّ أَبْدِلْ مَازِنًا دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ.",
-  "اللَّهُمَّ اجْعَلْ مَازِنَ بْنَ نَايِفٍ مِنَ الْمُبَشَّرِينَ بِرَوْحٍ وَرَيْحَانٍ وَجَنَّةِ نَعِيمٍ.",
-  "اللَّهُمَّ ارْفَعْ دَرَجَاتِ مَازِنٍ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ.",
-  "اللَّهُمَّ اجْعَلْ ذِكْرَ مَازِنٍ فِي الدُّنْيَا طَيِّبًا، وَمَثْوَاهُ فِي الْآخِرَةِ جَنَّةً وَنَعِيمًا."
-];
 
 const dayNumber = Math.floor(
   Date.now() / (1000 * 60 * 60 * 24)
@@ -114,6 +108,7 @@ const dayNumber = Math.floor(
 $("dailyDua").textContent = duas[dayNumber % duas.length];
 
 // عداد الختمات المحلي
+
 const storageKey = "sadaqah-quran-khatma-count";
 
 let khatmaCount = Number.parseInt(
@@ -152,6 +147,7 @@ $("resetKhatma").addEventListener("click", () => {
 });
 
 // تحميل قائمة القراء المتاحة من المصدر
+
 function normalizeName(value) {
   return String(value || "")
     .toLowerCase()
@@ -233,6 +229,7 @@ async function loadReciters() {
 }
 
 // فهرس السور
+
 async function loadSurahList() {
   try {
     surahs = await fetchJson(`${API}/surah`);
@@ -247,7 +244,13 @@ async function loadSurahList() {
 
     $("readerSubtitle").textContent =
       "اختر سورة أو جزءًا لبدء القراءة.";
+
+    // تحميل سورة الفاتحة تلقائيًا عند فتح الموقع
+    await loadSelectedReader();
+
   } catch (error) {
+    console.error("Surah list loading error:", error);
+
     $("surahSelect").innerHTML =
       '<option value="">تعذّر تحميل الفهرس</option>';
 
@@ -256,6 +259,7 @@ async function loadSurahList() {
 }
 
 // فهرس الأجزاء
+
 function buildJuzList() {
   $("juzSelect").innerHTML = Array.from(
     { length: 30 },
@@ -288,19 +292,10 @@ function setReaderMode(mode) {
   $("juzTab").classList.toggle("active", !isSurah);
 }
 
-$("surahTab").addEventListener("click", async () => {
-  setReaderMode("surah");
-  await loadSelectedReader();
-});
-
-$("juzTab").addEventListener("click", async () => {
-  setReaderMode("juz");
-  await loadSelectedReader();
-});
-
 buildJuzList();
 
 // عرض الآيات
+
 function renderAyahs(ayahs) {
   const container = $("quranText");
 
@@ -324,6 +319,7 @@ function renderAyahs(ayahs) {
 }
 
 // تحميل سورة
+
 async function loadSurah(number) {
   stopAudio();
 
@@ -358,7 +354,10 @@ async function loadSurah(number) {
     $("audioProgressText").textContent = "جاهز للتشغيل";
 
     return true;
+
   } catch (error) {
+    console.error("Surah loading error:", error);
+
     $("quranText").innerHTML =
       '<p class="reader-placeholder">تعذّر تحميل السورة. حاولي مرة أخرى.</p>';
 
@@ -369,6 +368,7 @@ async function loadSurah(number) {
 }
 
 // تحميل جزء
+
 async function loadJuz(number) {
   stopAudio();
 
@@ -402,7 +402,10 @@ async function loadJuz(number) {
     $("audioProgressText").textContent = "جاهز للتشغيل";
 
     return true;
+
   } catch (error) {
+    console.error("Juz loading error:", error);
+
     $("quranText").innerHTML =
       '<p class="reader-placeholder">تعذّر تحميل الجزء. حاولي مرة أخرى.</p>';
 
@@ -412,36 +415,58 @@ async function loadJuz(number) {
   }
 }
 
-// زر عرض السورة أو الجزء
 // تحميل السورة أو الجزء المختار تلقائيًا
+
 async function loadSelectedReader() {
+  const number = currentMode === "surah"
+    ? $("surahSelect").value
+    : $("juzSelect").value;
+
+  if (!number) return;
+
   if (currentMode === "surah") {
-    const number = $("surahSelect").value;
-    if (number) await loadSurah(number);
+    await loadSurah(number);
   } else {
-    const number = $("juzSelect").value;
-    if (number) await loadJuz(number);
+    await loadJuz(number);
   }
 }
 
 // التحميل عند تغيير السورة
-$("surahSelect").addEventListener("change", async () => {
+
+$("surahSelect").addEventListener("change", () => {
   if (currentMode === "surah") {
-    await loadSelectedReader();
+    loadSelectedReader();
   }
 });
 
 // التحميل عند تغيير الجزء
-$("juzSelect").addEventListener("change", async () => {
+
+$("juzSelect").addEventListener("change", () => {
   if (currentMode === "juz") {
-    await loadSelectedReader();
+    loadSelectedReader();
   }
 });
 
+// الانتقال إلى تبويب السور
+
+$("surahTab").addEventListener("click", () => {
+  setReaderMode("surah");
+  loadSelectedReader();
+});
+
+// الانتقال إلى تبويب الأجزاء
+
+$("juzTab").addEventListener("click", () => {
+  setReaderMode("juz");
+  loadSelectedReader();
+});
+
 // زر عرض
+
 $("loadReader").addEventListener("click", loadSelectedReader);
 
 // تحديث أزرار التنقل
+
 function updateReaderNavigation() {
   $("readerPrevious").disabled = currentAyahIndex <= 0;
 
@@ -465,6 +490,7 @@ function updateReaderNavigation() {
 }
 
 // التنقل بين الآيات في النص
+
 function moveReader(direction) {
   if (!currentAyahs.length) return;
 
@@ -493,9 +519,11 @@ $("readerNext").addEventListener("click", () => {
 });
 
 // مشغل التلاوة
+
 const audio = $("quranAudio");
 
 // تجهيز صوت الآية التالية مسبقًا
+
 const audioPreloader = new Audio();
 
 let prefetchedAudioKey = "";
@@ -532,6 +560,7 @@ function prefetchNextAyah() {
     audioPreloader.load();
 
     return data;
+
   }).catch(error => {
     console.error("Audio preloading error:", error);
 
@@ -568,6 +597,7 @@ function stopAudio() {
 }
 
 // تشغيل الآية الحالية
+
 async function playCurrentAyah() {
   if (!currentAyahs.length) {
     showToast("اختاري سورة أو جزءًا أولًا.");
@@ -645,7 +675,6 @@ async function playCurrentAyah() {
       block: "center"
     });
 
-    // نجهز الآية التالية أثناء تشغيل الحالية
     prefetchNextAyah();
 
   } catch (error) {
@@ -664,6 +693,7 @@ async function playCurrentAyah() {
 }
 
 // الانتقال إلى السورة التالية
+
 async function playNextSurah() {
   if (currentReaderNumber >= 114) {
     isPlaying = false;
@@ -701,6 +731,7 @@ async function playNextSurah() {
 }
 
 // زر التشغيل والإيقاف المؤقت
+
 $("playButton").addEventListener("click", async () => {
   if (!currentAyahs.length) {
     let loaded = false;
@@ -747,6 +778,7 @@ $("playButton").addEventListener("click", async () => {
       setStatus("التلاوة مستمرة.");
 
       return;
+
     } catch (error) {
       // إذا تعذّر الاستئناف، نطلب الآية من المصدر مجددًا.
     }
@@ -756,12 +788,12 @@ $("playButton").addEventListener("click", async () => {
 });
 
 // عند انتهاء الآية
+
 audio.addEventListener("ended", async () => {
   isPlaying = false;
 
   $("playButton").textContent = "▶";
 
-  // الانتقال إلى الآية التالية داخل المقطع
   if (currentAyahIndex < currentAyahs.length - 1) {
     currentAyahIndex++;
 
@@ -772,14 +804,12 @@ audio.addEventListener("ended", async () => {
     return;
   }
 
-  // إذا كان الاختيار سورة، ننتقل للسورة التالية
   if (currentMode === "surah") {
     await playNextSurah();
 
     return;
   }
 
-  // إذا كان الاختيار جزءًا، تنتهي التلاوة عند نهايته
   setStatus("انتهت تلاوة الجزء المحدد.");
 
   $("audioProgressText").textContent = "انتهت التلاوة";
@@ -788,6 +818,7 @@ audio.addEventListener("ended", async () => {
 });
 
 // تحديث وقت التلاوة
+
 audio.addEventListener("timeupdate", () => {
   if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
     return;
@@ -801,6 +832,7 @@ audio.addEventListener("timeupdate", () => {
 });
 
 // زر الآية التالية في المشغل
+
 $("nextAyah").addEventListener("click", async () => {
   if (!currentAyahs.length) return;
 
@@ -810,14 +842,17 @@ $("nextAyah").addEventListener("click", async () => {
     updateReaderNavigation();
 
     await playCurrentAyah();
+
   } else if (currentMode === "surah") {
     await playNextSurah();
+
   } else {
     showToast("وصلتِ إلى نهاية الجزء المحدد.");
   }
 });
 
 // زر الآية السابقة في المشغل
+
 $("previousAyah").addEventListener("click", async () => {
   if (currentAyahIndex > 0) {
     currentAyahIndex--;
@@ -825,6 +860,7 @@ $("previousAyah").addEventListener("click", async () => {
     updateReaderNavigation();
 
     await playCurrentAyah();
+
   } else if (currentMode === "surah" && currentReaderNumber > 1) {
     const previousSurahNumber = currentReaderNumber - 1;
 
@@ -839,12 +875,14 @@ $("previousAyah").addEventListener("click", async () => {
 
       await playCurrentAyah();
     }
+
   } else {
     showToast("هذه بداية المصحف.");
   }
 });
 
 // تغيير القارئ
+
 $("reciterSelect").addEventListener("change", async () => {
   const wasPlaying = isPlaying && !audio.paused;
 
@@ -860,6 +898,7 @@ $("reciterSelect").addEventListener("change", async () => {
 });
 
 // مشاركة الموقع
+
 $("shareButton").addEventListener("click", async () => {
   const shareData = {
     title: "صدقة جارية عن مازن بن نايف",
@@ -870,13 +909,16 @@ $("shareButton").addEventListener("click", async () => {
   try {
     if (navigator.share) {
       await navigator.share(shareData);
+
     } else if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(window.location.href);
 
       showToast("تم نسخ رابط الموقع.");
+
     } else {
       showToast("انسخي رابط الموقع من شريط المتصفح لمشاركته.");
     }
+
   } catch (error) {
     if (error.name !== "AbortError") {
       showToast("تعذّرت المشاركة من هذا المتصفح.");
@@ -885,6 +927,7 @@ $("shareButton").addEventListener("click", async () => {
 });
 
 // قائمة الجوال
+
 $("menuToggle").addEventListener("click", () => {
   const nav = document.querySelector(".main-nav");
 
@@ -908,5 +951,6 @@ document.querySelectorAll(".main-nav a").forEach(link => {
 });
 
 // بدء تحميل الفهارس
+
 loadSurahList();
 loadReciters();
