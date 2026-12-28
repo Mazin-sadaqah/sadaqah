@@ -264,13 +264,14 @@ button, select { font: inherit; }
 .quran-text {
   min-height: 180px;
   padding: 35px clamp(18px, 5vw, 55px);
-  border: 1px solid #e2d9c6;
+  border: 1px solid rgba(185,155,104,.3);
   border-radius: 13px;
-  background: var(--paper);
-  color: #263d31;
+  background: #14251f;
+  color: #f3ead8;
   font: 400 clamp(21px, 2.5vw, 29px)/2.5 Amiri, serif;
   text-align: justify;
   line-height: 2.5;
+  box-shadow: 0 12px 35px rgba(13,32,25,.16);
 }
 
 .ayah {
@@ -281,8 +282,9 @@ button, select { font: inherit; }
 }
 
 .ayah.current {
-  background: #e8e1d2;
-  color: var(--green-deep);
+  background: rgba(185,155,104,.22);
+  color: #f5dca9;
+  border-radius: 6px;
 }
 
 .ayah-number {
@@ -292,9 +294,10 @@ button, select { font: inherit; }
   min-width: 27px;
   height: 27px;
   margin: 0 5px;
-  border: 1px solid var(--gold);
+  border: 1px solid #b99b68;
   border-radius: 50%;
-  color: #8b7045;
+  color: #e0c38e;
+  background: #20372e;
   font: 400 13px "IBM Plex Sans Arabic", sans-serif;
   vertical-align: middle;
 }
