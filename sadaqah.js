@@ -1,13 +1,35 @@
+import { db } from "./firebase-config.js";
+
+import {
+  doc,
+  updateDoc,
+  increment,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
 
 const API = "https://api.alquran.cloud/v1";
 
+
 const duas = [
   "اللَّهُمَّ ارْحَمْ مَازِنَ بْنَ نَايِفٍ، وَاغْفِرْ لَهُ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.",
-  "اللَّهُمَّ آنِسْ وَحْشَتَهُ، وَنَوِّرْ قَبْرَهُ، وَاجْمَعْهُ بِمَنْ يُحِبُّ فِي جَنَّاتِ النَّعِيمِ.",
+
+  "اللَّهُمَّ آنِسْ وَحْشَتَهُ، وَنَوِّرْ قَبْرَهُ، وَاجْعَلْهُ فِي نَعِيمٍ لَا يَنْقَطِعُ.",
+
   "اللَّهُمَّ أَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ.",
-  "اللَّهُمَّ اجْعَلْ مَا قُرِئَ مِنْ كِتَابِكَ نُورًا وَرَحْمَةً لَهُ، وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ."
+
+  "اللَّهُمَّ اجْعَلْ مَا قُرِئَ مِنْ كِتَابِكَ نُورًا وَرَحْمَةً لَهُ، وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ.",
+
+  "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ.",
+
+  "اللَّهُمَّ أَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَأَدْخِلْهُ الْجَنَّةَ.",
+
+  "اللَّهُمَّ افْسَحْ لَهُ فِي قَبْرِهِ، وَاجْعَلْهُ مُضِيئًا مُطْمَئِنًّا، وَافْتَحْ لَهُ بَابًا إِلَى الْجَنَّةِ.",
+
+  "اللَّهُمَّ اجْعَلْهُ مِنَ الْمُبَشَّرِينَ بِرَوْحٍ وَرَيْحَانٍ وَجَنَّةِ نَعِيمٍ.",
+
+  "اللَّهُمَّ اجْمَعْنَا بِهِ فِي جَنَّاتِ النَّعِيمِ، فِي مُقْعَدِ صِدْقٍ عِنْدَ مَلِيكٍ مُقْتَدِرٍ."
 ];
 
 // القراء المطلوب عرضهم
@@ -108,42 +130,52 @@ $("dailyDua").textContent = duas[dayNumber % duas.length];
 
 // عداد الختمات المحلي
 
-const storageKey = "sadaqah-quran-khatma-count";
+const khatmaRef = doc(db, "siteStats", "khatma");
 
-let khatmaCount = Number.parseInt(
-  localStorage.getItem(storageKey) || "0",
-  10
-);
-
-if (!Number.isFinite(khatmaCount) || khatmaCount < 0) {
-  khatmaCount = 0;
-}
+let khatmaCount = 0;
 
 function renderCount() {
   $("khatmaCount").textContent = toArabicDigits(khatmaCount);
 }
 
-renderCount();
+// استقبال تحديثات العداد مباشرة من Firebase
+onSnapshot(khatmaRef, (snapshot) => {
+  if (snapshot.exists()) {
+    const count = snapshot.data().count;
 
-$("addKhatma").addEventListener("click", () => {
-  khatmaCount += 1;
+    khatmaCount = Number.isSafeInteger(count) && count >= 0
+      ? count
+      : 0;
 
-  localStorage.setItem(storageKey, String(khatmaCount));
-
-  renderCount();
-  showToast("تقبّل الله منك، وكتب الأجر للجميع.");
+    renderCount();
+  }
+}, (error) => {
+  console.error("Khatma counter error:", error);
+  showToast("تعذر تحميل عداد الختمات.");
 });
 
-$("resetKhatma").addEventListener("click", () => {
-  if (!confirm("هل تريد إعادة ضبط العداد على هذا الجهاز؟")) return;
+// زيادة العداد المشترك
+$("addKhatma").addEventListener("click", async () => {
+  const button = $("addKhatma");
 
-  khatmaCount = 0;
+  button.disabled = true;
 
-  localStorage.setItem(storageKey, "0");
+  try {
+    await updateDoc(khatmaRef, {
+      count: increment(1)
+    });
 
-  renderCount();
-  showToast("تمت إعادة ضبط العداد على هذا الجهاز.");
+    showToast("تقبّل الله منك، وكتب الأجر للجميع.");
+  } catch (error) {
+    console.error(error);
+    showToast("تعذرت إضافة الختمة، حاولي مرة أخرى.");
+  } finally {
+    button.disabled = false;
+  }
 });
+
+// إزالة زر التصفير لأنه لم يعد متاحًا للزوار
+$("resetKhatma")?.remove();
 
 // تحميل قائمة القراء المتاحة من المصدر
 
