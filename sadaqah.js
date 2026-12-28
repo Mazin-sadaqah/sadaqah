@@ -23,16 +23,15 @@ const desiredReciters = [
     aliases: ["maher al-muaiqly", "maher muaiqly"]
   },
   {
-    id: "ar.yasseraldossari",
-    name: "ياسر الدوسري",
-    aliases: [
-      "yasser al-dosari",
-      "yasser aldossari",
-      "yasser al-dossari",
-      "yasser al-dossary",
-      "yasser aldosari"
-    ]
-  },
+  id: "ar.minshawi",
+  name: "محمد صديق المنشاوي",
+  aliases: [
+    "mohamed siddiq al-minshawi",
+    "mohamed siddiq al minshawi",
+    "muhammad siddiq al-minshawi",
+    "al-minshawi"
+  ]
+},,
   {
     id: "ar.alafasy",
     name: "مشاري العفاسي",
@@ -163,6 +162,17 @@ async function loadReciters() {
     );
 
     const availableReciters = [];
+    console.table(
+  editions.filter(edition =>
+    /yasser|dosari|dossari/i.test(
+      `${edition.identifier} ${edition.name} ${edition.englishName}`
+    )
+  ).map(edition => ({
+    identifier: edition.identifier,
+    name: edition.name,
+    englishName: edition.englishName
+  }))
+);
 
     desiredReciters.forEach(reciter => {
       const exactMatch = editions.find(
