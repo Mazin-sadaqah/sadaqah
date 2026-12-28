@@ -288,12 +288,14 @@ function setReaderMode(mode) {
   $("juzTab").classList.toggle("active", !isSurah);
 }
 
-$("surahTab").addEventListener("click", () => {
+$("surahTab").addEventListener("click", async () => {
   setReaderMode("surah");
+  await loadSelectedReader();
 });
 
-$("juzTab").addEventListener("click", () => {
+$("juzTab").addEventListener("click", async () => {
   setReaderMode("juz");
+  await loadSelectedReader();
 });
 
 buildJuzList();
@@ -411,17 +413,33 @@ async function loadJuz(number) {
 }
 
 // زر عرض السورة أو الجزء
-$("loadReader").addEventListener("click", async () => {
+// تحميل السورة أو الجزء المختار تلقائيًا
+async function loadSelectedReader() {
   if (currentMode === "surah") {
     const number = $("surahSelect").value;
-
     if (number) await loadSurah(number);
   } else {
     const number = $("juzSelect").value;
-
     if (number) await loadJuz(number);
   }
+}
+
+// التحميل عند تغيير السورة
+$("surahSelect").addEventListener("change", async () => {
+  if (currentMode === "surah") {
+    await loadSelectedReader();
+  }
 });
+
+// التحميل عند تغيير الجزء
+$("juzSelect").addEventListener("change", async () => {
+  if (currentMode === "juz") {
+    await loadSelectedReader();
+  }
+});
+
+// زر عرض
+$("loadReader").addEventListener("click", loadSelectedReader);
 
 // تحديث أزرار التنقل
 function updateReaderNavigation() {
