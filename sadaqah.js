@@ -461,9 +461,6 @@ $("juzTab").addEventListener("click", () => {
   loadSelectedReader();
 });
 
-// زر عرض
-
-$("loadReader").addEventListener("click", loadSelectedReader);
 
 // تحديث أزرار التنقل
 
